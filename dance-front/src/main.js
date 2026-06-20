@@ -1,0 +1,13 @@
+import { createApp } from 'vue'
+import ElementPlus from 'element-plus'
+import 'element-plus/dist/index.css'
+import axios from 'axios'
+import router from './router'
+import App from './App.vue'
+
+const app = createApp(App)
+app.use(ElementPlus)
+app.use(router)
+app.config.globalProperties.$axios = axios
+axios.defaults.baseURL = 'http://localhost:3000/api'
+app.mount('#app')
